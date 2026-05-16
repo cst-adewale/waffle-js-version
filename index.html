@@ -2,80 +2,49 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QuantumCalc | Calculator Compiler</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <title>MathCompiler Desktop</title>
   </head>
   <body>
     <div id="app">
       <header>
-        <div class="logo">
-          <span class="gradient-text">QuantumCalc</span>
-          <span class="badge">Compiler Engine</span>
+        <div class="controls-dots">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
         </div>
+        <div class="title-bar">MathCompiler v1.0</div>
+        <div style="width: 50px;"></div> <!-- Spacer -->
       </header>
 
       <main>
-        <section class="editor-section">
-          <div class="card">
-            <div class="card-header">
-              <h3>Expression Input</h3>
-              <div class="controls">
-                <button id="compileBtn" class="primary-btn">Compile & Run</button>
-              </div>
-            </div>
-            <div class="input-wrapper">
-              <input type="text" id="formulaInput" placeholder="e.g. sin(PI / 2) + 5 * 2^3" value="sin(PI / 4) * sqrt(2)" autocomplete="off">
-            </div>
-            <div id="resultOutput" class="result-display">
-              <span class="label">Result:</span>
-              <span id="resultValue" class="value">0.0000</span>
-            </div>
+        <aside class="sidebar">
+          <div class="section-title">Tokens</div>
+          <div id="tokenList" class="token-list">
+            <!-- Tokens injected here -->
           </div>
-        </section>
+        </aside>
 
-        <section class="debug-section">
-          <div class="grid">
-            <div class="card token-card">
-              <div class="card-header">
-                <h3>Tokens</h3>
-                <span id="tokenCount" class="badge">0</span>
-              </div>
-              <div id="tokenList" class="token-list">
-                <!-- Tokens injected here -->
-                <div class="empty-state">No tokens yet</div>
-              </div>
+        <section class="content-area">
+          <div class="input-group">
+            <div class="section-title">Mathematical Expression</div>
+            <div class="input-container">
+              <input type="text" id="formulaInput" placeholder="sin(PI/4) * sqrt(2)" value="tan(PI/3) + cos(PI/6)" autocomplete="off">
             </div>
+            <button id="compileBtn" class="eval-btn">Evaluate Expression</button>
+          </div>
 
-            <div class="card tree-card">
-              <div class="card-header">
-                <h3>Abstract Syntax Tree</h3>
-                <button id="zoomReset" class="icon-btn">Reset View</button>
-              </div>
-              <div class="tree-container" id="treeContainer">
-                <svg id="astSvg" width="100%" height="100%"></svg>
-              </div>
-            </div>
+          <div class="result-box">
+            <span class="result-label">Output Result</span>
+            <span id="resultValue" class="result-value">0.0000</span>
+          </div>
 
-            <div class="card bytecode-card">
-              <div class="card-header">
-                <h3>Bytecode</h3>
-              </div>
-              <div id="bytecodeList" class="bytecode-list">
-                <!-- Bytecode injected here -->
-                <div class="empty-state">No bytecode yet</div>
-              </div>
-            </div>
+          <div class="section-title">Parse Tree (AST)</div>
+          <div class="tree-view" id="treeContainer">
+            <svg id="astSvg"></svg>
           </div>
         </section>
       </main>
-
-      <footer>
-        <p>&copy; 2026 QuantumCalc | Powered by Antigravity Engine</p>
-      </footer>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>
